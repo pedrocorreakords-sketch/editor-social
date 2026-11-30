@@ -1,0 +1,4 @@
+{% extends 'editor/base.html' %}{% load static socialaccount %}{% block content %}
+<main class="entry"><section class="card"><img class="brand" src="{% static 'editor/fisarmonica-logo.webp' %}" alt="Fisarmonica"><p class="eyebrow">ESPAÇO DA EQUIPE</p><h1>Editor Social</h1><p>Entre com uma conta Google autorizada para acessar suas campanhas, projetos e prévias.</p>
+{% if google_configured %}<form method="post" action="{% provider_login_url 'google' %}">{% csrf_token %}<button type="submit">Entrar com Google</button></form>{% else %}<p class="notice">O login com Google ainda não foi configurado neste ambiente.</p>{% endif %}
+</section></main>{% endblock %}
